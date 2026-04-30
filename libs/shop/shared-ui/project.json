@@ -5,5 +5,6 @@
   "prefix": "lib",
   "projectType": "library",
   "tags": ["scope:shop", "type:ui"],
+  "// targets": "to see all targets run: nx show project shared-ui --web",
   "targets": {}
 }

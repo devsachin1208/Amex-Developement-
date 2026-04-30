@@ -22,7 +22,14 @@
         "libs/shop/feature-product-detail/src/index.ts"
       ],
       "@org/shop/feature-products": ["libs/shop/feature-products/src/index.ts"],
-      "@org/shop/shared-ui": ["libs/shop/shared-ui/src/index.ts"]
+      "@org/shop/shared-ui": ["libs/shop/shared-ui/src/index.ts"],
+      "online-account/Routes": [
+        "apps/online-account/src/app/remote-entry/entry.routes.ts"
+      ],
+      "bcrb/Routes": ["apps/bcrb/src/app/remote-entry/entry.routes.ts"],
+      "statement/Routes": [
+        "apps/statement/src/app/remote-entry/entry.routes.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]
