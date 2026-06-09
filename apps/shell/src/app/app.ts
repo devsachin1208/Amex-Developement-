@@ -2,16 +2,38 @@
 import { Component } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { NxWelcome } from './nx-welcome';
-import { AmexDashboardMenuBarComponent } from '@vn-core-ui-components/ui';
+
+import {
+  AmexDashboardMenuBarComponent,
+  AmexNavPortalStyle,
+  AmexPageShellComponent,
+} from '@vn-core-ui-components/ui';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NxWelcome, RouterModule, AmexDashboardMenuBarComponent],
+  imports: [
+    NxWelcome,
+    RouterModule,
+    AmexDashboardMenuBarComponent,
+    AmexPageShellComponent,
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
+  portalStyle: AmexNavPortalStyle = 'onls';
+
+  portalTitle = 'ONLS Portal';
+
+  pageTitle = 'ONLS Dashboard';
+
+  showHeader = true;
+
+  showFooter = true;
+
+  showSidebar = true;
+
   protected title = 'shell';
 
   activeLinkId = 'oac';
@@ -30,22 +52,56 @@ export class App {
 
     switch (linkId) {
       case 'home':
+        this.portalStyle = 'onls';
+
+        this.portalTitle = 'Home Portal';
+
+        this.pageTitle = 'Home Dashboard';
+
         this.router.navigate(['/']);
+
         break;
 
       case 'oac':
+        this.portalStyle = 'onls';
+
+        this.portalTitle = 'Online Account Services';
+
+        this.pageTitle = 'OAC Dashboard';
+
         this.router.navigate(['/online-account']);
+
         break;
 
       case 'bcrb':
+        this.portalStyle = 'onls';
+
+        this.portalTitle = 'BCRB Portal';
+
+        this.pageTitle = 'BCRB Dashboard';
+
         this.router.navigate(['/bcrb']);
+
         break;
 
       case 'statement':
+        this.portalStyle = 'onls';
+
+        this.portalTitle = 'Statement Portal';
+
+        this.pageTitle = 'Statement Dashboard';
+
         this.router.navigate(['/statement']);
+
         break;
 
       default:
+        this.portalStyle = 'onls';
+
+        this.portalTitle = 'My Portal';
+
+        this.pageTitle = 'Dashboard';
+
         this.router.navigate(['/']);
     }
   }

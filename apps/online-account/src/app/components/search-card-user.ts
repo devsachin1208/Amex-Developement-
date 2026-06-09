@@ -54,6 +54,16 @@ export class SearchCardUser {
     this.activeSection = sectionId;
   }
 
+  disableEvent(event: Event): void {
+    event.preventDefault();
+  }
+
+  blockShortcut(event: KeyboardEvent): void {
+    if (event.ctrlKey && ['c', 'v', 'x'].includes(event.key.toLowerCase())) {
+      event.preventDefault();
+    }
+  }
+
   onSearch(): void {
     const userId = this.userId?.trim();
     const cardNo = this.cardNo?.trim();

@@ -11,8 +11,8 @@ export class UserSearch {
 
   private http = inject(HttpClient);
 
-  private baseUrl = 'http://localhost:8081/api/accounts';
-  private suppBaseUrl = 'http://localhost:8081/api/supplementary';
+  private baseUrl = 'http://localhost:8081/api/mock/accounts';
+  private suppBaseUrl = 'http://localhost:8081/api/mock/supplementary';
 
   getAccountByUserId(userId: string): Observable<Account> {
     return this.http.get<Account>(`${this.baseUrl}/user/${userId}`);

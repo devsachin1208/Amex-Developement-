@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InputComponent, ButtonComponent } from '@vn-core-ui-components/ui';
 
@@ -10,14 +10,16 @@ import { InputComponent, ButtonComponent } from '@vn-core-ui-components/ui';
   styleUrl: './contentbox.css',
 })
 export class Contentbox {
-  cardNumber = '';
-  errorMessage = '';
-  showStatements = false;
+  // Signals
+  cardNumber = signal('');
+  errorMessage = signal('');
+  statementData = signal<string[]>([]);
 
-  statementData: string[] = [];
+  // Computed
+  showStatements = computed(() => this.statementData().length > 0);
 
-  mockData: any = {
-    // existing
+  // Mock Data
+  mockData: Record<string, string[]> = {
     '374405679097005': [
       'October 2029',
       'September 2029',
@@ -35,7 +37,6 @@ export class Contentbox {
 
     '4556123412345678': ['January 2029', 'December 2028', 'November 2028'],
 
-    // new examples
     '6011000990139424': [
       'March 2030',
       'February 2030',
@@ -47,10 +48,8 @@ export class Contentbox {
 
     '3530111333300000': ['June 2029'],
 
-    // edge case: no statements
-    '4000000000000000': [],
+    '4012888888881881': [],
 
-    // large dataset
     '4111111111111111': [
       'April 2030',
       'March 2030',
@@ -63,37 +62,95 @@ export class Contentbox {
     ],
   };
 
-  onCardInput(event: any): void {
-    this.cardNumber = event.target.value;
+  onCardInput(event: Event): void {
+    const inputElement = event.target as HTMLInputElement;
+
+    let value = inputElement.value;
+
+    // Check invalid characters
+    if (/[^0-9\s]/.test(value)) {
+      this.errorMessage.set('Card number should contain only numeric digits');
+    } else {
+      this.errorMessage.set('');
+    }
+
+    // Remove spaces only
+    value = value.replace(/\s/g, '');
+
+    // Restrict max length
+    value = value.slice(0, 19);
+
+    // Update input field
+    inputElement.value = value;
+
+    // Update signal
+    this.cardNumber.set(value);
   }
 
   onSubmit(): void {
-    this.errorMessage = '';
-    this.showStatements = false;
+    // Reset state
+    this.errorMessage.set('');
+    this.statementData.set([]);
 
-    const card = this.cardNumber?.trim();
-    const data = this.mockData?.[card];
+    const card = this.cardNumber();
 
-    // 1. Empty input
+    // Required validation
     if (!card) {
-      this.errorMessage = 'Please enter a card number';
+      this.errorMessage.set('Please enter a card number');
       return;
     }
 
-    // 2. Invalid card
+    // Length validation
+    if (card.length < 13 || card.length > 19) {
+      this.errorMessage.set('Card number must be between 13 and 19 digits');
+      return;
+    }
+
+    // Luhn validation
+    if (!this.isValidCard(card)) {
+      this.errorMessage.set('Invalid card number');
+      return;
+    }
+
+    // Fetch statements
+    const data = this.mockData[card];
+
+    // Card not found
     if (!data) {
-      this.errorMessage = 'Invalid card number';
+      this.errorMessage.set('Card number not found');
       return;
     }
 
-    // 3. No statements case
+    // No statements
     if (data.length === 0) {
-      this.errorMessage = 'No statements available';
+      this.errorMessage.set('No statements available');
       return;
     }
 
-    // 4. Success
-    this.statementData = data;
-    this.showStatements = true;
+    // Success
+    this.statementData.set(data);
+  }
+
+  // Luhn Algorithm
+  private isValidCard(card: string): boolean {
+    let sum = 0;
+    let shouldDouble = false;
+
+    for (let i = card.length - 1; i >= 0; i--) {
+      let digit = Number(card[i]);
+
+      if (shouldDouble) {
+        digit *= 2;
+
+        if (digit > 9) {
+          digit -= 9;
+        }
+      }
+
+      sum += digit;
+      shouldDouble = !shouldDouble;
+    }
+
+    return sum % 10 === 0;
   }
 }

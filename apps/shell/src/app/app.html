@@ -7,4 +7,15 @@
 >
 </amex-dashboard-menu-bar>
 
-<router-outlet></router-outlet>
+<div style="height: 500px">
+  <amex-page-shell
+    [portalStyle]="portalStyle"
+    [portalTitle]="portalTitle"
+    [pageTitle]="pageTitle"
+    [showHeader]="showHeader"
+    [showFooter]="showFooter"
+    [showSidebar]="showSidebar"
+  >
+    <router-outlet></router-outlet>
+  </amex-page-shell>
+</div>
